@@ -86,7 +86,7 @@ export default function Scanner({ onCapture, onClose }: ScannerProps) {
                <div className="w-10 h-10 border border-white/20 flex items-center justify-center">
                  <Zap className="w-5 h-5 text-accent animate-pulse" />
                </div>
-               <div className="editorial-label text-success tracking-[1px] text-[8px]">Precision 98.4%</div>
+               <div className="editorial-label text-success tracking-[1px] text-[8px]">Core: CV.Vision // 98.4%</div>
             </div>
           </div>
         </div>

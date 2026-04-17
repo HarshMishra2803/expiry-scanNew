@@ -2,7 +2,7 @@ import React from 'react';
 import { Product } from '../types';
 import { Calendar, Trash2, AlertCircle, CheckCircle2, Clock, Package, Hash } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { format } from 'date-fns';
+import { format, differenceInDays, startOfDay } from 'date-fns';
 
 interface InventoryListProps {
   products: Product[];
@@ -74,22 +74,56 @@ export default function InventoryList({ products, onDelete }: InventoryListProps
                 {product.name}
               </h4>
               
-              <div className="grid grid-cols-2 gap-8">
+              <div className="grid grid-cols-2 gap-8 mb-4">
                 <div>
                   <span className="editorial-label text-[9px]">Expiry Date</span>
                   <div className="font-serif text-lg">
                     {format(new Date(product.expiryDate), 'MMM yyyy').toUpperCase()}
                   </div>
-                </div>
-                {product.batchNumber && (
-                   <div>
-                    <span className="editorial-label text-[9px]">Batch No.</span>
-                    <div className="font-serif text-lg truncate">
-                      {product.batchNumber}
-                    </div>
+                  <div className={`text-[10px] font-mono mt-1 ${
+                    product.status === 'expired' ? 'text-accent' : 
+                    product.status === 'expiring-soon' ? 'text-warning' : 'text-success'
+                  }`}>
+                    {(() => {
+                      const days = differenceInDays(startOfDay(new Date(product.expiryDate)), startOfDay(new Date()));
+                      if (days < 0) return `EXPIRED ${Math.abs(days)} DAYS AGO`;
+                      if (days === 0) return `EXPIRES TODAY`;
+                      return `EXPIRES IN ${days} DAYS`;
+                    })()}
                   </div>
-                )}
+                  
+                  {/* Semantic Progress Bar */}
+                  <div className="mt-4 h-0.5 w-full bg-subtle relative overflow-hidden">
+                    <motion.div 
+                      initial={{ width: 0 }}
+                      animate={{ width: (() => {
+                        const totalLife = differenceInDays(new Date(product.expiryDate), new Date(product.scannedAt));
+                        const remainingLife = differenceInDays(new Date(product.expiryDate), new Date());
+                        if (totalLife <= 0) return '100%';
+                        const percentage = Math.max(0, Math.min(100, (1 - remainingLife / totalLife) * 100));
+                        return `${percentage}%`;
+                      })() }}
+                      className={`absolute top-0 left-0 h-full ${
+                        product.status === 'expired' ? 'bg-accent' : 
+                        product.status === 'expiring-soon' ? 'bg-warning' : 'bg-success'
+                      }`}
+                    />
+                  </div>
+                </div>
+                <div>
+                  <span className="editorial-label text-[9px]">Logged at</span>
+                  <div className="font-mono text-[9px] text-gray-400">
+                    {format(new Date(product.scannedAt), 'yyyy.MM.dd // HH:mm:ss')}
+                  </div>
+                </div>
               </div>
+
+              {product.batchNumber && (
+                <div className="inline-block border border-dashed border-subtle px-3 py-1">
+                   <span className="editorial-label text-[8px] inline-block mr-2 opacity-50">Batch</span>
+                   <span className="font-mono text-[10px] leading-none">{product.batchNumber}</span>
+                </div>
+              )}
             </motion.div>
           );
         })}

@@ -3,7 +3,7 @@
 A sophisticated computer vision application for detecting expired pharmaceutical products and automated inventory management.
 
 ## Features
-- **AI Scanning**: Real-time camera or image upload analysis using Gemini 3 Flash.
+- **AI Scanning**: Real-time camera or image upload analysis using Computer Vision core.
 - **Expiry Detection**: Automatically identifies product names and expiry dates.
 - **Inventory Registry**: Categorizes items as valid, expiring soon, or expired.
 - **Editorial Aesthetic**: High-end minimalist design optimized for both desktop and mobile.
@@ -11,7 +11,7 @@ A sophisticated computer vision application for detecting expired pharmaceutical
 ## Built With
 - **React 19** + **Vite 6**
 - **Tailwind CSS 4** (Editorial Aesthetic)
-- **Gemini AI API** (`@google/genai`)
+- **Computer Vision Analysis** (GenAI Vision model)
 - **Express** (Full-stack ready)
 - **Framer Motion**
 

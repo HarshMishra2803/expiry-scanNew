@@ -126,7 +126,7 @@ export default function ProductForm({ initialData, onConfirm, onCancel }: Produc
 
       <div className="px-10 py-4 bg-subtle/30 border-t border-subtle flex justify-between items-center text-[8px] font-mono text-gray-400 uppercase tracking-widest">
          <span>Hardware Identification Active</span>
-         <span>Node: Alpha-1 // Core: GenAI.Vision</span>
+         <span>Node: Alpha-1 // Core: CV.Vision</span>
       </div>
     </motion.div>
   );
