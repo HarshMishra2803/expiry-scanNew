@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Arial, "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Georgia", serif;
+  
+  --color-bg: #F9F8F6;
+  --color-ink: #1A1A1A;
+  --color-accent: #C73E28;
+  --color-subtle: #E8E6E1;
+  
+  /* Mapping for existing components */
+  --color-primary: var(--color-ink);
+  --color-danger: var(--color-accent);
+  --color-warning: #D97706;
+  --color-success: #166534;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-bg text-ink;
+    position: relative;
+  }
+  
+  /* Grain overlay for paper texture */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.04;
+    z-index: 100;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3%3Cfilter id='noiseFilter'%3%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, .font-serif {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .editorial-label {
+    @apply text-[10px] uppercase tracking-[3px] font-bold text-gray-500 mb-1 block;
+  }
+  
+  .editorial-title {
+    @apply font-serif text-5xl lg:text-8xl leading-[0.9] tracking-tighter;
+  }
+
+  .glass-pane {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+}
+

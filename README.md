@@ -1,11 +1,42 @@
-<div align="center">
+# ExpiriTrack: AI Med Scan
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A sophisticated computer vision application for detecting expired pharmaceutical products and automated inventory management.
 
-  <h1>Built with AI Studio</h2>
+## Features
+- **AI Scanning**: Real-time camera or image upload analysis using Gemini 3 Flash.
+- **Expiry Detection**: Automatically identifies product names and expiry dates.
+- **Inventory Registry**: Categorizes items as valid, expiring soon, or expired.
+- **Editorial Aesthetic**: High-end minimalist design optimized for both desktop and mobile.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Built With
+- **React 19** + **Vite 6**
+- **Tailwind CSS 4** (Editorial Aesthetic)
+- **Gemini AI API** (`@google/genai`)
+- **Express** (Full-stack ready)
+- **Framer Motion**
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Deployment to Render
 
-</div>
+1. **Connect Repository**: Link your GitHub repository to Render.
+2. **Select Web Service**: Choose "Create Web Service".
+3. **Environment Variables**:
+   - `GEMINI_API_KEY`: Your Google AI Studio API key.
+   - `NODE_ENV`: `production`
+4. **Build & Start Command**:
+   - Build Command: `npm run build`
+   - Start Command: `npm start`
+
+## Local Development
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Create a `.env` file and add your `GEMINI_API_KEY`.
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+## License
+Apache-2.0

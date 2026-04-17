@@ -1,0 +1,8 @@
+{
+  "name": "ExpiriTrack: AI Med Scan",
+  "description": "Scan medicine packaging to detect expiry dates and manage your inventory automatically using AI.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": []
+}
